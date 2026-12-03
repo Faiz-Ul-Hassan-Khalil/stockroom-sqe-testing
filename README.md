@@ -226,6 +226,4 @@ Roles are ranked `staff < manager < admin`. `@role_required("manager")` wraps `l
 
 ## License
 
-MIT, see [LICENSE](LICENSE).
-
-No third-party files are bundled in this repository. Bootstrap, Bootstrap Icons and Chart.js (all MIT) load from jsDelivr, and the fonts (Archivo, Big Shoulders Display, Big Shoulders Stencil Display, Chivo Mono and Libre Barcode 128, all under the SIL Open Font License) load from Google Fonts at runtime.
+MIT, see [LNo third-party files are bundled in this repository. Bootstrap, B

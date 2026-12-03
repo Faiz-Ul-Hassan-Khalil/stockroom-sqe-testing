@@ -1,0 +1,368 @@
+{
+	"info": {
+		"_postman_id": "744c50b7-3840-47fc-8182-65032d96de62",
+		"name": "Stockroom API Testing",
+		"schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
+		"_exporter_id": "60141423",
+		"_collection_link": "https://p243065-2921847.postman.co/workspace/DevFox's-Workspace~0c21d847-3771-4757-8fd5-15928cad364b/collection/60141423-744c50b7-3840-47fc-8182-65032d96de62?action=share&source=collection_link&creator=60141423"
+	},
+	"item": [
+		{
+			"name": "Login - Get CSRF Token",
+			"event": [
+				{
+					"listen": "test",
+					"script": {
+						"exec": [
+							"const html = pm.response.text();",
+							"",
+							"const match = html.match(",
+							"    /<input[^>]*name=\"csrf_token\"[^>]*value=\"([^\"]+)\"/i",
+							");",
+							"",
+							"pm.test(\"CSRF token exists on login page\", function () {",
+							"    pm.expect(match).to.not.be.null;",
+							"});",
+							"",
+							"if (match) {",
+							"    pm.collectionVariables.set(\"csrfToken\", match[1]);",
+							"    console.log(\"CSRF token extracted successfully\");",
+							"}"
+						],
+						"type": "text/javascript",
+						"packages": {},
+						"requests": {}
+					}
+				}
+			],
+			"request": {
+				"method": "GET",
+				"header": [],
+				"url": {
+					"raw": "http://127.0.0.1:5000/login",
+					"protocol": "http",
+					"host": [
+						"127",
+						"0",
+						"0",
+						"1"
+					],
+					"port": "5000",
+					"path": [
+						"login"
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "Login - Authenticate User",
+			"request": {
+				"method": "POST",
+				"header": [],
+				"body": {
+					"mode": "urlencoded",
+					"urlencoded": [
+						{
+							"key": "csrf_token",
+							"value": "{{csrfToken}}",
+							"type": "text"
+						},
+						{
+							"key": "username",
+							"value": "rahul",
+							"type": "text"
+						},
+						{
+							"key": "password",
+							"value": "Demo@2026",
+							"type": "text"
+						}
+					]
+				},
+				"url": {
+					"raw": "http://127.0.0.1:5000/login",
+					"protocol": "http",
+					"host": [
+						"127",
+						"0",
+						"0",
+						"1"
+					],
+					"port": "5000",
+					"path": [
+						"login"
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "API-01 - Get Dashboard",
+			"event": [
+				{
+					"listen": "test",
+					"script": {
+						"exec": [
+							"pm.test(\"Status code is 200\", function () {",
+							"    pm.response.to.have.status(200);",
+							"});",
+							"",
+							"const data = pm.response.json();",
+							"",
+							"pm.test(\"Dashboard response is JSON\", function () {",
+							"    pm.expect(data).to.be.an(\"object\");",
+							"});",
+							"",
+							"pm.test(\"Dashboard contains KPI information\", function () {",
+							"    pm.expect(data).to.have.property(\"kpis\");",
+							"    pm.expect(data.kpis).to.have.property(\"total_skus\");",
+							"    pm.expect(data.kpis).to.have.property(\"stock_value\");",
+							"    pm.expect(data.kpis).to.have.property(\"low_stock\");",
+							"});",
+							"",
+							"pm.test(\"Dashboard contains stock movement data\", function () {",
+							"    pm.expect(data).to.have.property(\"flow\");",
+							"    pm.expect(data).to.have.property(\"recent\");",
+							"});"
+						],
+						"type": "text/javascript",
+						"packages": {},
+						"requests": {}
+					}
+				}
+			],
+			"request": {
+				"method": "GET",
+				"header": [],
+				"url": {
+					"raw": "http://127.0.0.1:5000/api/dashboard",
+					"protocol": "http",
+					"host": [
+						"127",
+						"0",
+						"0",
+						"1"
+					],
+					"port": "5000",
+					"path": [
+						"api",
+						"dashboard"
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "API-02 - Get Low Stock Alerts",
+			"event": [
+				{
+					"listen": "test",
+					"script": {
+						"exec": [
+							"pm.test(\"Status code is 200\", function () {",
+							"    pm.response.to.have.status(200);",
+							"});",
+							"",
+							"const data = pm.response.json();",
+							"",
+							"pm.test(\"Response contains alert count\", function () {",
+							"    pm.expect(data).to.have.property(\"count\");",
+							"});",
+							"",
+							"pm.test(\"Response contains alerts list\", function () {",
+							"    pm.expect(data).to.have.property(\"items\");",
+							"    pm.expect(data.items).to.be.an(\"array\");",
+							"});",
+							"",
+							"pm.test(\"Alert items contain required fields\", function () {",
+							"    if (data.items.length > 0) {",
+							"        const alert = data.items[0];",
+							"",
+							"        pm.expect(alert).to.have.property(\"sku\");",
+							"        pm.expect(alert).to.have.property(\"name\");",
+							"        pm.expect(alert).to.have.property(\"quantity\");",
+							"        pm.expect(alert).to.have.property(\"status\");",
+							"    }",
+							"});"
+						],
+						"type": "text/javascript",
+						"packages": {},
+						"requests": {}
+					}
+				}
+			],
+			"request": {
+				"method": "GET",
+				"header": [],
+				"url": {
+					"raw": "http://127.0.0.1:5000/api/alerts",
+					"protocol": "http",
+					"host": [
+						"127",
+						"0",
+						"0",
+						"1"
+					],
+					"port": "5000",
+					"path": [
+						"api",
+						"alerts"
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "API-03 - Valid Stock Movement",
+			"event": [
+				{
+					"listen": "test",
+					"script": {
+						"exec": [
+							"pm.test(\"Status code is 201 Created\", function () {",
+							"    pm.response.to.have.status(201);",
+							"});",
+							"",
+							"const data = pm.response.json();",
+							"",
+							"pm.test(\"Response contains movement information\", function () {",
+							"    pm.expect(data).to.have.property(\"movement\");",
+							"    pm.expect(data.movement.kind).to.eql(\"out\");",
+							"    pm.expect(data.movement.change).to.eql(-1);",
+							"});",
+							"",
+							"pm.test(\"Product stock quantity is updated\", function () {",
+							"    pm.expect(data).to.have.property(\"product\");",
+							"    pm.expect(data.product.id).to.eql(2);",
+							"    pm.expect(data.product.quantity).to.eql(18);",
+							"});",
+							"",
+							"pm.test(\"Response contains product status\", function () {",
+							"    pm.expect(data.product).to.have.property(\"status\");",
+							"});"
+						],
+						"type": "text/javascript",
+						"packages": {},
+						"requests": {}
+					}
+				}
+			],
+			"request": {
+				"method": "POST",
+				"header": [
+					{
+						"key": "Content-Type",
+						"value": "application/json",
+						"type": "text"
+					},
+					{
+						"key": "X-CSRFToken",
+						"value": "{{csrfToken}}",
+						"type": "text"
+					}
+				],
+				"body": {
+					"mode": "raw",
+					"raw": "{\n    \"kind\": \"out\",\n    \"quantity\": 1,\n    \"note\": \"Postman API testing - API-03\"\n}",
+					"options": {
+						"raw": {
+							"language": "json"
+						}
+					}
+				},
+				"url": {
+					"raw": "http://127.0.0.1:5000/api/products/2/movements",
+					"protocol": "http",
+					"host": [
+						"127",
+						"0",
+						"0",
+						"1"
+					],
+					"port": "5000",
+					"path": [
+						"api",
+						"products",
+						"2",
+						"movements"
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "API-04 - Invalid Stock Movement",
+			"event": [
+				{
+					"listen": "test",
+					"script": {
+						"exec": [
+							"pm.test(\"Invalid movement returns HTTP 400\", function () {",
+							"    pm.response.to.have.status(400);",
+							"});",
+							"",
+							"const data = pm.response.json();",
+							"",
+							"pm.test(\"Response contains an error message\", function () {",
+							"    pm.expect(data).to.have.property(\"error\");",
+							"    pm.expect(data.error).to.include(\"Quantity must be at least 1.\");",
+							"});"
+						],
+						"type": "text/javascript",
+						"packages": {},
+						"requests": {}
+					}
+				}
+			],
+			"request": {
+				"method": "POST",
+				"header": [
+					{
+						"key": "Content-Type",
+						"value": "application/json",
+						"type": "text"
+					},
+					{
+						"key": "X-CSRFToken",
+						"value": "{{csrfToken}}",
+						"type": "text"
+					}
+				],
+				"body": {
+					"mode": "raw",
+					"raw": "{\n    \"kind\": \"out\",\n    \"quantity\": 0,\n    \"note\": \"Postman negative testing - API-04\"\n}",
+					"options": {
+						"raw": {
+							"language": "json"
+						}
+					}
+				},
+				"url": {
+					"raw": "http://127.0.0.1:5000/api/products/2/movements",
+					"protocol": "http",
+					"host": [
+						"127",
+						"0",
+						"0",
+						"1"
+					],
+					"port": "5000",
+					"path": [
+						"api",
+						"products",
+						"2",
+						"movements"
+					]
+				}
+			},
+			"response": []
+		}
+	],
+	"variable": [
+		{
+			"key": "csrfToken",
+			"value": ""
+		}
+	]
+}
