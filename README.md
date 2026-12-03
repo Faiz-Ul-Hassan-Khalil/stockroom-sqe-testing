@@ -227,3 +227,30 @@ Roles are ranked `staff < manager < admin`. `@role_required("manager")` wraps `l
 ## License
 
 MIT, see [LNo third-party files are bundled in this repository. Bootstrap, B
+## Software Quality Engineering – Assignment 3
+
+This repository includes the testing activities performed for SE3002 Software Quality Engineering Assignment 3.
+
+### Testing Activities
+
+1. **Black-Box Testing:** Test scenarios designed using Equivalence Partitioning, Boundary Value Analysis, Decision Table Testing, State Transition Testing, Scenario-Based Testing, and Error Guessing.
+2. **White-Box Testing:** Control Flow Graph, cyclomatic complexity, independent paths, and unit tests.
+3. **Test Execution:** Execution of black-box test cases with recorded results.
+4. **Selenium Automation:** Automated browser testing using Selenium WebDriver and JavaScript.
+5. **API Testing:** Four API test cases executed using Postman, including positive and negative scenarios.
+6. **Performance Testing:** Load testing using Apache JMeter with 5 and 20 virtual users.
+
+### Test Results
+
+- Python test suite: 142 passed.
+- Selenium: 3 automated scenarios passed.
+- Postman: 4 API test scenarios documented.
+
+### Testing Evidence
+
+- `reports/` – Test reports, API results, and JMeter artifacts.
+- `selenium/` – Selenium automation scripts and screenshots.
+- `tests/black_box/` – Black-box test cases.
+- `tests/white_box/` – White-box test cases.
+
+All assignment testing activities were completed individually.
