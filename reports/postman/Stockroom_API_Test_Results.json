@@ -1,0 +1,259 @@
+{
+	"id": "c93d1e4b-c2fb-409a-913e-61b892f97ec6",
+	"name": "Stockroom API Testing",
+	"timestamp": "2026-12-03T06:42:59.294Z",
+	"collection_id": "60141423-744c50b7-3840-47fc-8182-65032d96de62",
+	"folder_id": 0,
+	"environment_id": "0",
+	"totalPass": 14,
+	"delay": 0,
+	"persist": true,
+	"status": "finished",
+	"startedAt": "2026-12-03T06:42:57.912Z",
+	"totalFail": 1,
+	"results": [
+		{
+			"id": "ba47eb3a-1167-491f-9f80-f831383c02c0",
+			"name": "Login - Get CSRF Token",
+			"url": "http://127.0.0.1:5000/login",
+			"time": 20,
+			"responseCode": {
+				"code": 200,
+				"name": "OK"
+			},
+			"tests": {
+				"CSRF token exists on login page": true
+			},
+			"testPassFailCounts": {
+				"CSRF token exists on login page": {
+					"pass": 1,
+					"fail": 0
+				}
+			},
+			"times": [
+				20
+			],
+			"allTests": [
+				{
+					"CSRF token exists on login page": true
+				}
+			]
+		},
+		{
+			"id": "a1566eaa-3dd0-475c-aca2-6812e44db0b6",
+			"name": "Login - Authenticate User",
+			"url": "http://127.0.0.1:5000/login",
+			"time": 26,
+			"responseCode": {
+				"code": 200,
+				"name": "OK"
+			},
+			"tests": {},
+			"testPassFailCounts": {},
+			"times": [
+				26
+			],
+			"allTests": [
+				{}
+			]
+		},
+		{
+			"id": "67f5770c-aaab-479d-a109-32ebe4b5ac74",
+			"name": "API-01 - Get Dashboard",
+			"url": "http://127.0.0.1:5000/api/dashboard",
+			"time": 25,
+			"responseCode": {
+				"code": 200,
+				"name": "OK"
+			},
+			"tests": {
+				"Status code is 200": true,
+				"Dashboard response is JSON": true,
+				"Dashboard contains KPI information": true,
+				"Dashboard contains stock movement data": true
+			},
+			"testPassFailCounts": {
+				"Status code is 200": {
+					"pass": 1,
+					"fail": 0
+				},
+				"Dashboard response is JSON": {
+					"pass": 1,
+					"fail": 0
+				},
+				"Dashboard contains KPI information": {
+					"pass": 1,
+					"fail": 0
+				},
+				"Dashboard contains stock movement data": {
+					"pass": 1,
+					"fail": 0
+				}
+			},
+			"times": [
+				25
+			],
+			"allTests": [
+				{
+					"Status code is 200": true,
+					"Dashboard response is JSON": true,
+					"Dashboard contains KPI information": true,
+					"Dashboard contains stock movement data": true
+				}
+			]
+		},
+		{
+			"id": "a97533b9-0d16-4a61-9f09-31909c35631f",
+			"name": "API-02 - Get Low Stock Alerts",
+			"url": "http://127.0.0.1:5000/api/alerts",
+			"time": 6,
+			"responseCode": {
+				"code": 200,
+				"name": "OK"
+			},
+			"tests": {
+				"Status code is 200": true,
+				"Response contains alert count": true,
+				"Response contains alerts list": true,
+				"Alert items contain required fields": true
+			},
+			"testPassFailCounts": {
+				"Status code is 200": {
+					"pass": 1,
+					"fail": 0
+				},
+				"Response contains alert count": {
+					"pass": 1,
+					"fail": 0
+				},
+				"Response contains alerts list": {
+					"pass": 1,
+					"fail": 0
+				},
+				"Alert items contain required fields": {
+					"pass": 1,
+					"fail": 0
+				}
+			},
+			"times": [
+				6
+			],
+			"allTests": [
+				{
+					"Status code is 200": true,
+					"Response contains alert count": true,
+					"Response contains alerts list": true,
+					"Alert items contain required fields": true
+				}
+			]
+		},
+		{
+			"id": "b20ed382-052d-440c-8295-1b1a41f5ad7c",
+			"name": "API-03 - Valid Stock Movement",
+			"url": "http://127.0.0.1:5000/api/products/2/movements",
+			"time": 15,
+			"responseCode": {
+				"code": 201,
+				"name": "CREATED"
+			},
+			"tests": {
+				"Status code is 201 Created": true,
+				"Response contains movement information": true,
+				"Product stock quantity is updated": false,
+				"Response contains product status": true
+			},
+			"testPassFailCounts": {
+				"Status code is 201 Created": {
+					"pass": 1,
+					"fail": 0
+				},
+				"Response contains movement information": {
+					"pass": 1,
+					"fail": 0
+				},
+				"Product stock quantity is updated": {
+					"pass": 0,
+					"fail": 1
+				},
+				"Response contains product status": {
+					"pass": 1,
+					"fail": 0
+				}
+			},
+			"times": [
+				15
+			],
+			"allTests": [
+				{
+					"Status code is 201 Created": true,
+					"Response contains movement information": true,
+					"Product stock quantity is updated": false,
+					"Response contains product status": true
+				}
+			]
+		},
+		{
+			"id": "e4d81016-828d-4097-b9fe-9216d7d41e74",
+			"name": "API-04 - Invalid Stock Movement",
+			"url": "http://127.0.0.1:5000/api/products/2/movements",
+			"time": 7,
+			"responseCode": {
+				"code": 400,
+				"name": "BAD REQUEST"
+			},
+			"tests": {
+				"Invalid movement returns HTTP 400": true,
+				"Response contains an error message": true
+			},
+			"testPassFailCounts": {
+				"Invalid movement returns HTTP 400": {
+					"pass": 1,
+					"fail": 0
+				},
+				"Response contains an error message": {
+					"pass": 1,
+					"fail": 0
+				}
+			},
+			"times": [
+				7
+			],
+			"allTests": [
+				{
+					"Invalid movement returns HTTP 400": true,
+					"Response contains an error message": true
+				}
+			]
+		}
+	],
+	"count": 1,
+	"totalTime": 99,
+	"collection": {
+		"requests": [
+			{
+				"id": "ba47eb3a-1167-491f-9f80-f831383c02c0",
+				"method": "GET"
+			},
+			{
+				"id": "a1566eaa-3dd0-475c-aca2-6812e44db0b6",
+				"method": "POST"
+			},
+			{
+				"id": "67f5770c-aaab-479d-a109-32ebe4b5ac74",
+				"method": "GET"
+			},
+			{
+				"id": "a97533b9-0d16-4a61-9f09-31909c35631f",
+				"method": "GET"
+			},
+			{
+				"id": "b20ed382-052d-440c-8295-1b1a41f5ad7c",
+				"method": "POST"
+			},
+			{
+				"id": "e4d81016-828d-4097-b9fe-9216d7d41e74",
+				"method": "POST"
+			}
+		]
+	}
+}

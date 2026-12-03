@@ -1,0 +1,27 @@
+{
+  "name": "stockroom",
+  "version": "1.0.0",
+  "description": "A Flask web app for running the stock room of a small electronics and computer-accessories store, with live stock levels, role-based access, low-stock alerts and a full transaction log.",
+  "main": "index.js",
+  "directories": {
+    "doc": "docs",
+    "test": "tests"
+  },
+  "scripts": {
+    "test": "echo \"Error: no test specified\" && exit 1"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/preransai/stockroom.git"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "bugs": {
+    "url": "https://github.com/preransai/stockroom/issues"
+  },
+  "homepage": "https://github.com/preransai/stockroom#readme",
+  "dependencies": {
+    "selenium-webdriver": "^4.52.0"
+  }
+}

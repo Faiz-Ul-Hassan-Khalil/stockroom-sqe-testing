@@ -32,3 +32,15 @@ htmlcov/
 .idea/
 .DS_Store
 Thumbs.db
+
+# Python environment and cache
+.venv/
+__pycache__/
+.pytest_cache/
+*.pyc
+
+# Node.js dependencies
+node_modules/
+
+# Local database and instance files
+instance/
